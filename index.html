@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ЧистоДом — Премиальный клининг квартир и домов</title>
+  <meta name="description" content="Профессиональная уборка квартир, домов и после ремонта. Фиксированная цена в калькуляторе, эко-химия, страховка имущества и оплата после приемки." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <div class="header-wrap">
+    <header class="header" id="header">
+      <div class="header__inner">
+        <a href="#" class="logo">
+          <span class="logo__mark">Ч</span>
+          <span data-brand>ЧистоДом</span>
+        </a>
+        <nav class="nav" id="nav">
+          <a href="#showcase">Стандарты</a>
+          <a href="#calculator">Калькулятор</a>
+          <a href="#checklist">Чек-лист</a>
+          <a href="#reviews">Отзывы</a>
+          <a href="#faq">Вопросы</a>
+        </nav>
+        <div class="header__actions">
+          <a class="phone-link" data-phone href="tel:+74950001234">+7 (495) 000-12-34</a>
+          <a href="#order" class="btn btn--primary btn--sm">Заказать</a>
+          <button class="burger" id="burger" aria-label="Меню">☰</button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="reveal">
+          <div class="pill-badge">
+            <span class="pulse-dot"></span>
+            Свободные клинеры на сегодня · Выезд за 90 минут
+          </div>
+          <h1>Квартира сияет, пока вы <span>занимаетесь делами</span></h1>
+          <p class="hero__lead">
+            Фиксированная цена в онлайн-калькуляторе, немецкая эко-химия Kiehl и проверенные клинеры. Оплата строго после приемки работы.
+          </p>
+          <div class="hero__cta">
+            <a href="#calculator" class="btn btn--primary">Рассчитать стоимость</a>
+            <a href="#checklist" class="btn btn--ghost">Что входит в уборку</a>
+          </div>
+          <div class="hero__stats">
+            <div class="stat">
+              <strong data-count="4.9" data-decimals="1" data-suffix=" ★">4.9 ★</strong>
+              <span>Рейтинг на картах</span>
+            </div>
+            <div class="stat">
+              <strong data-count="2400" data-suffix="+">2 400+</strong>
+              <span>Выполненных уборок</span>
+            </div>
+            <div class="stat">
+              <strong data-count="1" data-suffix=" млн ₽">1 млн ₽</strong>
+              <span>Страховка имущества</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__stage reveal" data-delay="120">
+          <div class="hero__media">
+            <img src="hero.jpg" alt="Светлая чистая гостиная после профессиональной уборки" />
+          </div>
+          <div class="float-card float-card--tl">
+            <div class="float-card__ico">✓</div>
+            <div>
+              <strong>0 ₽ предоплаты</strong>
+              <span>Платите только по факту</span>
+            </div>
+          </div>
+          <div class="float-card float-card--br">
+            <div class="float-card__ico">✦</div>
+            <div>
+              <strong>Техника Karcher</strong>
+              <span>Привозим всё с собой</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span class="marquee__item"><span class="marquee__dot"></span>Эко-химия без запаха</span>
+          <span class="marquee__item"><span class="marquee__dot"></span>Страховка каждого заказа до 1 млн ₽</span>
+          <span class="marquee__item"><span class="marquee__dot"></span>Фиксированная цена без доплат</span>
+          <span class="marquee__item"><span class="marquee__dot"></span>Безопасно для детей и животных</span>
+          <span class="marquee__item"><span class="marquee__dot"></span>45 пунктов контроля качества</span>
+          <span class="marquee__item"><span class="marquee__dot"></span>Эко-химия без запаха</span>
+          <span class="marquee__item"><span class="marquee__dot"></span>Страховка каждого заказа до 1 млн ₽</span>
+          <span class="marquee__item"><span class="marquee__dot"></span>Фиксированная цена без доплат</span>
+          <span class="marquee__item"><span class="marquee__dot"></span>Безопасно для детей и животных</span>
+          <span class="marquee__item"><span class="marquee__dot"></span>45 пунктов контроля качества</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="showcase">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <span class="eyebrow">Стандарты сервиса</span>
+            <h2>Уборка уровня 5-звездочного отеля</h2>
+          </div>
+          <p>Не экономим на химии и времени. Каждый клинер проходит обучение, проверку и работает по строгому регламенту.</p>
+        </div>
+
+        <div class="bento">
+          <article class="bento-card bento-card--photo span-7 reveal">
+            <img src="kitchen.jpg" alt="Идеально чистая современная кухня" />
+            <div class="bento-card__overlay">
+              <h3>Кухня без жира и налета</h3>
+              <p>Обезжириваем фартук, столешницу, варочную панель и полируем фасады.</p>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--dark span-5 reveal" data-delay="100">
+            <div class="icon-pill">🛡</div>
+            <h3>Полная материальная ответственность</h3>
+            <p>Каждый выезд застрахован на 1 000 000 ₽. Бережно относимся к паркету, мрамору, латуни и деликатным поверхностям.</p>
+          </article>
+
+          <article class="bento-card span-5 reveal" data-delay="60">
+            <div class="icon-pill">🌿</div>
+            <h3>Гипоаллергенные составы Kiehl</h3>
+            <p>Никакого хлора и едкого запаха. После уборки в квартире пахнет только свежестью — безопасно для малышей и питомцев.</p>
+          </article>
+
+          <article class="bento-card bento-card--photo span-7 reveal" data-delay="140">
+            <img src="bath.jpg" alt="Безупречно чистая ванная комната" />
+            <div class="bento-card__overlay">
+              <h3>Стекло и хром без единого развода</h3>
+              <p>Убираем водный камень, дезинфицируем сантехнику и полируем зеркала.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark" id="calculator">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <span class="eyebrow">Онлайн-расчет</span>
+            <h2>Точная стоимость за 15 секунд</h2>
+          </div>
+          <p>Двигайте ползунок — цена обновится мгновенно и закрепится за вами без скрытых доплат.</p>
+        </div>
+
+        <div class="calc">
+          <div class="calc-panel reveal">
+            <div class="calc__group">
+              <div class="calc__label"><span>1. Формат уборки</span></div>
+              <div class="segmented">
+                <button type="button" class="seg-btn is-active" data-type="regular" data-label="Поддерживающая">
+                  <strong>Поддерживающая</strong>
+                  <span>От 110 ₽/м²</span>
+                </button>
+                <button type="button" class="seg-btn" data-type="general" data-label="Генеральная">
+                  <strong>Генеральная</strong>
+                  <span>От 210 ₽/м²</span>
+                </button>
+                <button type="button" class="seg-btn" data-type="renovation" data-label="После ремонта">
+                  <strong>После ремонта</strong>
+                  <span>От 290 ₽/м²</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="calc__group">
+              <div class="calc__label">
+                <span>2. Площадь помещения</span>
+                <span class="area-pill" id="areaValue">55 м²</span>
+              </div>
+              <input type="range" id="areaRange" class="range" min="25" max="180" step="5" value="55" />
+            </div>
+
+            <div class="calc__group">
+              <div class="calc__label"><span>3. Дополнительные опции</span></div>
+              <div class="extras">
+                <label class="extra-chip">
+                  <span><input type="checkbox" value="900" data-name="Мытье духовки" />Мытье духовки</span>
+                  <span>+900 ₽</span>
+                </label>
+                <label class="extra-chip">
+                  <span><input type="checkbox" value="800" data-name="Мытье холодильника" />Холодильник внутри</span>
+                  <span>+800 ₽</span>
+                </label>
+                <label class="extra-chip">
+                  <span><input type="checkbox" value="1400" data-name="Мытье окон (до 3 шт)" />Мытье окон</span>
+                  <span>+1 400 ₽</span>
+                </label>
+                <label class="extra-chip">
+                  <span><input type="checkbox" value="1200" data-name="Уборка балкона" />Уборка балкона</span>
+                  <span>+1 200 ₽</span>
+                </label>
+                <label class="extra-chip">
+                  <span><input type="checkbox" value="2500" data-name="Химчистка дивана" />Химчистка дивана</span>
+                  <span>+2 500 ₽</span>
+                </label>
+                <label class="extra-chip">
+                  <span><input type="checkbox" value="700" data-name="Глажка белья (1 час)" />Глажка белья</span>
+                  <span>+700 ₽</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <aside class="summary reveal" data-delay="120">
+            <div class="summary__tag">Ваш расчет</div>
+            <div class="summary__price" id="calcPrice">6 050 ₽</div>
+            <div class="summary__meta" id="calcMeta">≈ 2.5 ч · 1 клинер · оплата после приемки</div>
+            <ul class="summary__list" id="summaryList"></ul>
+            <a href="#order" class="btn btn--primary">Зафиксировать цену</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="checklist">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <span class="eyebrow">Прозрачный регламент</span>
+            <h2>Что именно мы убираем</h2>
+          </div>
+          <p>Выберите зону квартиры — покажем точный список работ, по которому вы будете принимать результат.</p>
+        </div>
+
+        <div class="tabs reveal">
+          <button type="button" class="tab is-active" data-tab="rooms">Комнаты</button>
+          <button type="button" class="tab" data-tab="kitchen">Кухня</button>
+          <button type="button" class="tab" data-tab="bath">Санузел</button>
+          <button type="button" class="tab" data-tab="hall">Прихожая</button>
+        </div>
+
+        <div class="checklist-grid" id="checklistGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="reviews" style="padding-top: 20px;">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <span class="eyebrow">Отзывы</span>
+            <h2>8 из 10 клиентов возвращаются снова</h2>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="review-card reveal">
+            <div>
+              <div class="review-head">
+                <strong>Анна К.</strong>
+                <span class="stars">★★★★★</span>
+              </div>
+              <p style="margin-top:12px;">Заказывала уборку после ремонта в двушке 64 м². Отмыли всю строительную пыль, плитку и окна без единого развода. Цена совпала с калькулятором рубль в рубль.</p>
+            </div>
+            <div class="review-meta">После ремонта · 64 м²</div>
+          </article>
+          <article class="review-card reveal" data-delay="90">
+            <div>
+              <div class="review-head">
+                <strong>Дмитрий С.</strong>
+                <span class="stars">★★★★★</span>
+              </div>
+              <p style="margin-top:12px;">Берем поддерживающую раз в две недели. Очень удобно: химия без резкого запаха, кот спокойно реагирует, клинер всегда приходит точно ко времени.</p>
+            </div>
+            <div class="review-meta">Поддерживающая · 52 м²</div>
+          </article>
+          <article class="review-card reveal" data-delay="180">
+            <div>
+              <div class="review-head">
+                <strong>Марина В.</strong>
+                <span class="stars">★★★★★</span>
+              </div>
+              <p style="margin-top:12px;">Генеральная + духовка и холодильник. Кухня буквально как новая. Понравилось, что оплата только после того, как всё проверила по чек-листу.</p>
+            </div>
+            <div class="review-meta">Генеральная · 78 м²</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" style="padding-top: 20px;">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <span class="eyebrow">FAQ</span>
+            <h2>Частые вопросы</h2>
+          </div>
+        </div>
+        <div class="faq reveal">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-trigger">
+              <span>Нужно ли мне оставаться дома во время уборки?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-body"><div class="faq-body__inner"><p>Не обязательно. Вы можете впустить клинера и уехать по делам — за 30 минут до завершения мы позвоним или передадим ключи по договоренности.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger">
+              <span>Безопасны ли средства для детей и домашних животных?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-body"><div class="faq-body__inner"><p>Да, используем сертифицированную гипоаллергенную химию Kiehl без хлора и резких отдушек.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger">
+              <span>Что если во время уборки что-то повредят?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-body"><div class="faq-body__inner"><p>Каждый заказ застрахован до 1 000 000 ₽. Возмещаем ущерб по официальному акту без споров и затягиваний.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="order" style="padding-top: 20px;">
+      <div class="container">
+        <div class="cta-box reveal">
+          <div>
+            <span class="eyebrow" style="color:#6fd9ad;">Быстрая запись</span>
+            <h2>Оставьте заявку — перезвоним за 10 минут</h2>
+            <p>Подтвердим удобное время и закрепим цену из калькулятора. Без предоплаты.</p>
+          </div>
+          <form class="form" id="orderForm">
+            <input type="text" name="name" class="input" placeholder="Ваше имя" required />
+            <input type="tel" name="phone" class="input" placeholder="+7 (999) 000-00-00" required />
+            <input type="text" name="calcSummary" id="calcSummaryInput" class="input" readonly />
+            <button type="submit" class="btn btn--primary">Заказать уборку</button>
+            <p class="form__note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>© 2026 <span data-brand>ЧистоДом</span> · Демо-проект портфолио</div>
+      <a data-phone href="tel:+74950001234">+7 (495) 000-12-34</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
