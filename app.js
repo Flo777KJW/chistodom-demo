@@ -85,12 +85,32 @@
   let priceAnimFrame = null;
 
   const areaRange = document.getElementById("areaRange");
-  const areaValue = document.getElementById("areaValue");
+  const areaInput = document.getElementById("areaInput");
+  const typeScopeEl = document.getElementById("typeScope");
   const priceEl = document.getElementById("calcPrice");
   const metaEl = document.getElementById("calcMeta");
+  const stickyPriceEl = document.getElementById("stickyPrice");
+  const stickyMetaEl = document.getElementById("stickyMeta");
+  const stickyBar = document.getElementById("calcStickyBar");
+  const calcSection = document.getElementById("calculator");
   const summaryList = document.getElementById("summaryList");
   const typeBtns = document.querySelectorAll(".seg-btn");
   const extraInputs = document.querySelectorAll(".extra-chip input");
+
+  const typeScopes = {
+    regular: {
+      title: "Состав поддерживающей уборки:",
+      desc: "Пыль со всех доступных поверхностей, сухая и влажная уборка пола и плинтусов, зеркала, кухня снаружи, полная дезинфекция санузла и вынос мусора."
+    },
+    general: {
+      title: "Состав генеральной уборки:",
+      desc: "Всё из поддерживающей + мытье фасадов, дверей, батарей, светильников, обезжиривание кухонного фартука и вытяжки, удаление налета и водного камня в санузле, уборка труднодоступных мест."
+    },
+    renovation: {
+      title: "Состав уборки после ремонта:",
+      desc: "Удаление строительной пыли промышленным пылесосом Karcher со стен, потолков и пола, снятие следов краски, затирки, клея и скотча со всех поверхностей без царапин."
+    }
+  };
 
   function formatRub(n) {
     return new Intl.NumberFormat("ru-RU").format(Math.round(n)) + " ₽";
@@ -137,9 +157,15 @@
     );
     const cleaners = total > 9500 ? 2 : 1;
 
-    if (areaValue) areaValue.textContent = `${state.sqm} м²`;
+    if (areaInput && document.activeElement !== areaInput) areaInput.value = state.sqm;
+    if (areaRange) areaRange.value = Math.min(180, Math.max(25, state.sqm));
+    if (typeScopeEl && typeScopes[state.type]) {
+      typeScopeEl.innerHTML = `<strong>${typeScopes[state.type].title}</strong>${typeScopes[state.type].desc}`;
+    }
     animatePrice(total);
     if (metaEl) metaEl.textContent = `≈ ${hours} ч · ${cleaners} ${cleaners === 1 ? "клинер" : "клинера"} · оплата после приемки`;
+    if (stickyPriceEl) stickyPriceEl.textContent = formatRub(total);
+    if (stickyMetaEl) stickyMetaEl.textContent = `${state.typeLabel} · ${state.sqm} м² · ≈ ${hours} ч`;
 
     if (summaryList) {
       const lines = [
@@ -172,6 +198,29 @@
       state.sqm = Number(e.target.value);
       updateCalculator();
     });
+  }
+  if (areaInput) {
+    areaInput.addEventListener("input", (e) => {
+      const val = Number(e.target.value);
+      if (!Number.isNaN(val) && val >= 10 && val <= 500) {
+        state.sqm = val;
+        updateCalculator();
+      }
+    });
+    areaInput.addEventListener("blur", () => {
+      state.sqm = Math.min(250, Math.max(25, Number(areaInput.value) || 55));
+      areaInput.value = state.sqm;
+      updateCalculator();
+    });
+  }
+  if (stickyBar && calcSection) {
+    const calcObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => stickyBar.classList.toggle("is-visible", entry.isIntersecting));
+      },
+      { threshold: 0.15 }
+    );
+    calcObs.observe(calcSection);
   }
   extraInputs.forEach((inp) => inp.addEventListener("change", updateCalculator));
   updateCalculator();
@@ -257,12 +306,40 @@
   // Order form (Telegram Bot API ready + demo fallback)
   const form = document.getElementById("orderForm");
   if (form) {
+    const nameErr = document.getElementById("nameError");
+    const phoneErr = document.getElementById("phoneError");
+
+    function clearFieldError(input, errEl) {
+      input.classList.remove("is-invalid");
+      if (errEl) errEl.textContent = "";
+    }
+
+    form.name.addEventListener("input", () => clearFieldError(form.name, nameErr));
+    form.phone.addEventListener("input", () => clearFieldError(form.phone, phoneErr));
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = form.name.value.trim();
       const phone = form.phone.value.trim();
       const calcInfo = form.calcSummary.value.trim();
-      if (!phone) return;
+      const digits = phone.replace(/\D/g, "");
+
+      let valid = true;
+      if (name.length < 2) {
+        form.name.classList.add("is-invalid");
+        if (nameErr) nameErr.textContent = "Укажите имя (минимум 2 буквы).";
+        valid = false;
+      }
+      if (digits.length < 10) {
+        form.phone.classList.add("is-invalid");
+        if (phoneErr) phoneErr.textContent = "Введите корректный номер, например +7 (999) 123-45-67.";
+        valid = false;
+      }
+      if (!valid) {
+        const firstInvalid = form.querySelector(".is-invalid");
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
 
       const text = [
         `🧹 Новая заявка (${cfg.brandName || "ЧистоДом"})`,

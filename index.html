@@ -175,41 +175,45 @@
                   <span>От 290 ₽/м²</span>
                 </button>
               </div>
+              <div class="type-scope" id="typeScope"></div>
             </div>
 
             <div class="calc__group">
               <div class="calc__label">
-                <span>2. Площадь помещения</span>
-                <span class="area-pill" id="areaValue">55 м²</span>
+                <label for="areaInput">2. Площадь помещения</label>
+                <div class="area-input-wrap">
+                  <input type="number" id="areaInput" class="area-input" min="25" max="250" step="1" value="55" aria-label="Площадь в квадратных метрах" />
+                  <span>м²</span>
+                </div>
               </div>
-              <input type="range" id="areaRange" class="range" min="25" max="180" step="5" value="55" />
+              <input type="range" id="areaRange" class="range" min="25" max="180" step="5" value="55" aria-label="Ползунок площади" />
             </div>
 
             <div class="calc__group">
-              <div class="calc__label"><span>3. Дополнительные опции</span></div>
+              <div class="calc__label"><span>3. Дополнительные опции (цена за указанный объем)</span></div>
               <div class="extras">
                 <label class="extra-chip">
-                  <span><input type="checkbox" value="900" data-name="Мытье духовки" />Мытье духовки</span>
+                  <span><input type="checkbox" value="900" data-name="Мытье духовки (1 шт)" />Духовка внутри <small>1 шт</small></span>
                   <span>+900 ₽</span>
                 </label>
                 <label class="extra-chip">
-                  <span><input type="checkbox" value="800" data-name="Мытье холодильника" />Холодильник внутри</span>
+                  <span><input type="checkbox" value="800" data-name="Холодильник внутри (1 шт)" />Холодильник внутри <small>1 шт</small></span>
                   <span>+800 ₽</span>
                 </label>
                 <label class="extra-chip">
-                  <span><input type="checkbox" value="1400" data-name="Мытье окон (до 3 шт)" />Мытье окон</span>
+                  <span><input type="checkbox" value="1400" data-name="Мытье окон (до 3 створок)" />Мытье окон <small>до 3 створок</small></span>
                   <span>+1 400 ₽</span>
                 </label>
                 <label class="extra-chip">
-                  <span><input type="checkbox" value="1200" data-name="Уборка балкона" />Уборка балкона</span>
+                  <span><input type="checkbox" value="1200" data-name="Уборка балкона (1 шт, до 6 м²)" />Уборка балкона <small>1 шт, до 6 м²</small></span>
                   <span>+1 200 ₽</span>
                 </label>
                 <label class="extra-chip">
-                  <span><input type="checkbox" value="2500" data-name="Химчистка дивана" />Химчистка дивана</span>
+                  <span><input type="checkbox" value="2500" data-name="Химчистка дивана (2–3 места)" />Химчистка дивана <small>2–3 места</small></span>
                   <span>+2 500 ₽</span>
                 </label>
                 <label class="extra-chip">
-                  <span><input type="checkbox" value="700" data-name="Глажка белья (1 час)" />Глажка белья</span>
+                  <span><input type="checkbox" value="700" data-name="Глажка белья (1 час)" />Глажка белья <small>1 час</small></span>
                   <span>+700 ₽</span>
                 </label>
               </div>
@@ -333,10 +337,21 @@
             <h2>Оставьте заявку — перезвоним за 10 минут</h2>
             <p>Подтвердим удобное время и закрепим цену из калькулятора. Без предоплаты.</p>
           </div>
-          <form class="form" id="orderForm">
-            <input type="text" name="name" class="input" placeholder="Ваше имя" required />
-            <input type="tel" name="phone" class="input" placeholder="+7 (999) 000-00-00" required />
-            <input type="text" name="calcSummary" id="calcSummaryInput" class="input" readonly />
+          <form class="form" id="orderForm" novalidate>
+            <div class="field">
+              <label for="orderName" class="field__label">Ваше имя *</label>
+              <input type="text" id="orderName" name="name" class="input" placeholder="Например, Анна" autocomplete="name" required />
+              <span class="field__error" id="nameError" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="orderPhone" class="field__label">Телефон для связи *</label>
+              <input type="tel" id="orderPhone" name="phone" class="input" placeholder="+7 (999) 123-45-67" autocomplete="tel" required />
+              <span class="field__error" id="phoneError" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="calcSummaryInput" class="field__label">Выбранный расчет</label>
+              <input type="text" name="calcSummary" id="calcSummaryInput" class="input" readonly />
+            </div>
             <button type="submit" class="btn btn--primary">Заказать уборку</button>
             <p class="form__note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
           </form>
@@ -351,6 +366,14 @@
       <a data-phone href="tel:+74950001234">+7 (495) 000-12-34</a>
     </div>
   </footer>
+
+  <div class="calc-sticky-bar" id="calcStickyBar" aria-live="polite">
+    <div>
+      <strong id="stickyPrice">6 050 ₽</strong>
+      <span id="stickyMeta">Поддерживающая · 55 м²</span>
+    </div>
+    <a href="#order" class="btn btn--primary btn--sm">Зафиксировать</a>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
