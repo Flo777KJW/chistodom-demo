@@ -52,6 +52,7 @@
   revealEls.forEach((el) => revealObserver.observe(el));
 
   // Animated stat counters
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const counterEls = document.querySelectorAll("[data-count]");
   const counterObserver = new IntersectionObserver(
     (entries) => {
@@ -61,6 +62,12 @@
         const target = Number(el.dataset.count);
         const suffix = el.dataset.suffix || "";
         const decimals = Number(el.dataset.decimals || 0);
+        if (reduceMotion) {
+          el.textContent =
+            (decimals ? target.toFixed(decimals) : new Intl.NumberFormat("ru-RU").format(Math.round(target))) + suffix;
+          counterObserver.unobserve(el);
+          return;
+        }
         const duration = 900;
         const start = performance.now();
         function step(now) {
@@ -337,7 +344,14 @@
       }
       if (!valid) {
         const firstInvalid = form.querySelector(".is-invalid");
-        if (firstInvalid) firstInvalid.focus();
+        if (firstInvalid) {
+          const targetEl = firstInvalid.closest(".field") || firstInvalid;
+          const headerWrap = document.querySelector(".header-wrap");
+          const offset = (headerWrap ? headerWrap.offsetHeight : 76) + 24;
+          const top = targetEl.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+          firstInvalid.focus({ preventScroll: true });
+        }
         return;
       }
 
