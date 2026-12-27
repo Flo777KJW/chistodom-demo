@@ -377,7 +377,7 @@
           if (!res.ok) throw new Error("Telegram API error");
           showToast("Заявка отправлена! Перезвоним в течение 10 минут.");
         } else {
-          showToast("Демо-режим: заявка принята! Подключите telegramBotToken в config.js для отправки в Telegram.");
+          showToast("Демо-режим: так срабатывает форма заявки. На вашем сайте заявки будут приходить в Telegram или на почту.");
         }
         form.reset();
         updateCalculator();
