@@ -149,39 +149,25 @@ button, input { font: inherit; }
 }
 
 .brand-icon {
-  width: 20px;
-  height: 20px;
-  flex: 0 0 20px;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
   border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   overflow: hidden;
   object-fit: cover;
 }
 
 .brand-icon--md {
-  width: 26px;
-  height: 26px;
-  flex: 0 0 26px;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
 }
 
 .brand-icon--lg {
-  width: 32px;
-  height: 32px;
-  flex: 0 0 32px;
-}
-
-.brand-icon--tg {
-  background: #26a5e4;
-  color: #fff;
-}
-
-.brand-icon--tg svg {
-  width: 62%;
-  height: 62%;
-  display: block;
-  transform: translateX(-0.5px);
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
 }
 
 .msg-icon {
@@ -374,10 +360,10 @@ button, input { font: inherit; }
 .msg-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 14px 6px 6px;
+  gap: 9px;
+  padding: 7px 17px 7px 7px;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1;
   border: 1px solid var(--border);
@@ -1483,10 +1469,10 @@ button, input { font: inherit; }
 .dock-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 5px 12px 5px 5px;
+  gap: 9px;
+  padding: 6px 15px 6px 6px;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1;
   color: var(--ink);
@@ -1594,9 +1580,9 @@ button, input { font: inherit; }
 @media (max-width: 640px) {
   .header-wrap { top: 8px; }
   .phone-link { display: none; }
-  .floating-dock { right: 12px; bottom: 12px; padding: 4px; }
-  .dock-btn { padding: 4px 10px 4px 4px; font-size: 12.5px; gap: 6px; }
-  .brand-icon--md { width: 24px; height: 24px; flex: 0 0 24px; }
+  .floating-dock { right: 12px; bottom: 12px; padding: 5px; }
+  .dock-btn { padding: 5px 12px 5px 5px; font-size: 13px; gap: 7px; }
+  .brand-icon--md { width: 26px; height: 26px; flex: 0 0 26px; }
   .toast { right: 12px; left: 12px; bottom: 76px; max-width: none; }
   .segmented, .extras, .checklist-grid, .hero__stats { grid-template-columns: 1fr; }
   .hero__meta-bar { grid-template-columns: 1fr; gap: 12px; padding: 14px 16px; }
