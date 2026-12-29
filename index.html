@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress"></div>
@@ -61,19 +61,6 @@
           <div class="hero__cta">
             <a href="#calculator" class="btn btn--primary">Рассчитать стоимость</a>
             <a href="#prices" class="btn btn--ghost">Смотреть прайс</a>
-          </div>
-          <div class="hero__messengers">
-            <span class="hero__messengers-label">Оценка по фото за 5 минут:</span>
-            <div class="msg-pills">
-              <a href="#order" class="msg-pill msg-pill--tg" data-messenger="telegram">
-                <img src="tg-icon.png" alt="" class="brand-icon" width="24" height="24" />
-                <span>Telegram</span>
-              </a>
-              <a href="#order" class="msg-pill msg-pill--max" data-messenger="max">
-                <img src="max-icon.png" alt="" class="brand-icon" width="24" height="24" />
-                <span>MAX</span>
-              </a>
-            </div>
           </div>
           <div class="hero__stats">
             <div class="stat">
@@ -194,23 +181,6 @@
         <div class="price-table-wrap reveal" data-delay="80">
           <div class="price-table" id="priceTable" role="table" aria-label="Таблица цен на уборку"></div>
         </div>
-
-        <div class="price-foot reveal" data-delay="120">
-          <div class="price-foot__text">
-            <strong>Нестандартная планировка или сложные загрязнения?</strong>
-            <span>Отправьте 2–3 фото в Telegram или MAX — назовём точную цену за 5 минут.</span>
-          </div>
-          <div class="msg-pills">
-            <a href="#order" class="msg-pill msg-pill--tg" data-messenger="telegram">
-              <img src="tg-icon.png" alt="" class="brand-icon" width="24" height="24" />
-              <span>Оценить в Telegram</span>
-            </a>
-            <a href="#order" class="msg-pill msg-pill--max" data-messenger="max">
-              <img src="max-icon.png" alt="" class="brand-icon" width="24" height="24" />
-              <span>Оценить в MAX</span>
-            </a>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -300,13 +270,6 @@
             <div class="summary__meta" id="calcMeta">≈ 2.5 ч · 1 клинер · оплата после приемки</div>
             <ul class="summary__list" id="summaryList"></ul>
             <a href="#order" class="btn btn--primary">Зафиксировать цену</a>
-            <div class="summary__alt">
-              <span>Или отправить расчет в мессенджер:</span>
-              <div class="summary__alt-btns">
-                <a href="#order" class="summary-msg summary-msg--tg" data-messenger="telegram">Telegram</a>
-                <a href="#order" class="summary-msg summary-msg--max" data-messenger="max">MAX</a>
-              </div>
-            </div>
           </aside>
         </div>
       </div>
@@ -479,18 +442,6 @@
       <span id="stickyMeta">Поддерживающая · 55 м²</span>
     </div>
     <a href="#order" class="btn btn--primary btn--sm">Зафиксировать</a>
-  </div>
-
-  <div class="floating-dock" id="floatingDock" aria-label="Быстрая связь в мессенджерах">
-    <a href="#order" class="dock-btn" data-messenger="telegram" aria-label="Написать в Telegram">
-      <img src="tg-icon.png" alt="" class="brand-icon brand-icon--md" width="28" height="28" />
-      <span>Telegram</span>
-    </a>
-    <span class="dock-sep" aria-hidden="true"></span>
-    <a href="#order" class="dock-btn" data-messenger="max" aria-label="Написать в MAX">
-      <img src="max-icon.png" alt="" class="brand-icon brand-icon--md" width="28" height="28" />
-      <span>MAX</span>
-    </a>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
