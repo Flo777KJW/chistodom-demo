@@ -171,8 +171,8 @@ button, input { font: inherit; }
 }
 
 .msg-icon--max:hover {
-  background: #4b50ff;
-  border-color: #4b50ff;
+  background: linear-gradient(135deg, #27a9ff 0%, #5e4bff 55%, #8a4dff 100%);
+  border-color: transparent;
   color: #fff;
 }
 
@@ -373,8 +373,8 @@ button, input { font: inherit; }
 .msg-pill--tg:hover { background: #229ed9; border-color: #229ed9; color: #fff; }
 .msg-pill--tg:hover svg { color: #fff; }
 
-.msg-pill--max svg { color: #4b50ff; transition: color 0.2s ease; }
-.msg-pill--max:hover { background: #4b50ff; border-color: #4b50ff; color: #fff; }
+.msg-pill--max svg { color: #5e4bff; transition: color 0.2s ease; }
+.msg-pill--max:hover { background: linear-gradient(135deg, #27a9ff 0%, #5e4bff 55%, #8a4dff 100%); border-color: transparent; color: #fff; }
 .msg-pill--max:hover svg { color: #fff; }
 
 .msg-pill--tg-dark,
@@ -389,8 +389,8 @@ button, input { font: inherit; }
 .msg-pill--tg-dark:hover { background: #229ed9; border-color: #229ed9; }
 .msg-pill--tg-dark:hover svg { color: #fff; }
 
-.msg-pill--max-dark svg { color: #9ea2ff; }
-.msg-pill--max-dark:hover { background: #4b50ff; border-color: #4b50ff; }
+.msg-pill--max-dark svg { color: #a89eff; }
+.msg-pill--max-dark:hover { background: linear-gradient(135deg, #27a9ff 0%, #5e4bff 55%, #8a4dff 100%); border-color: transparent; }
 .msg-pill--max-dark:hover svg { color: #fff; }
 
 .hero__stats {
@@ -1138,7 +1138,7 @@ button, input { font: inherit; }
 
 .summary-msg:hover { transform: translateY(-1px); }
 .summary-msg--tg:hover { background: #229ed9; border-color: #229ed9; color: #fff; }
-.summary-msg--max:hover { background: #4b50ff; border-color: #4b50ff; color: #fff; }
+.summary-msg--max:hover { background: linear-gradient(135deg, #27a9ff 0%, #5e4bff 55%, #8a4dff 100%); border-color: transparent; color: #fff; }
 
 /* Checklist with Smooth Tab Switch */
 .tabs {
@@ -1436,7 +1436,7 @@ button, input { font: inherit; }
   will-change: auto;
 }
 
-/* Floating Messenger Dock */
+/* Floating Messenger Dock — light glass pill matching site palette */
 .floating-dock {
   position: fixed;
   right: 20px;
@@ -1447,9 +1447,11 @@ button, input { font: inherit; }
   gap: 6px;
   padding: 6px;
   border-radius: 999px;
-  background: rgba(11, 23, 19, 0.92);
-  border: 1px solid rgba(111, 217, 173, 0.25);
-  box-shadow: var(--shadow-lg);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(15, 31, 26, 0.1);
+  box-shadow: 0 12px 32px rgba(11, 23, 19, 0.12);
   transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
 }
 
@@ -1462,20 +1464,38 @@ button, input { font: inherit; }
 .dock-btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 9px 14px;
+  gap: 8px;
+  padding: 6px 14px 6px 6px;
   border-radius: 999px;
   font-size: 13px;
   font-weight: 700;
-  color: #fff;
+  color: var(--ink);
+  background: transparent;
   transition: transform 0.2s var(--ease), background 0.2s ease;
 }
 
-.dock-btn:hover { transform: translateY(-1px); }
-.dock-btn--tg { background: #229ed9; }
-.dock-btn--tg:hover { background: #1c8ec4; }
-.dock-btn--max { background: #4b50ff; }
-.dock-btn--max:hover { background: #3d42e6; }
+.dock-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(15, 31, 26, 0.055);
+}
+
+.dock-btn__badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  flex: 0 0 28px;
+}
+
+.dock-btn__badge--tg {
+  background: #229ed9;
+}
+
+.dock-btn__badge--max {
+  background: linear-gradient(135deg, #27a9ff 0%, #5e4bff 55%, #8a4dff 100%);
+}
 
 /* Toast */
 .toast {
@@ -1572,8 +1592,9 @@ button, input { font: inherit; }
 @media (max-width: 640px) {
   .header-wrap { top: 8px; }
   .phone-link { display: none; }
-  .floating-dock { right: 12px; bottom: 12px; }
-  .dock-btn { padding: 8px 12px; font-size: 12.5px; }
+  .floating-dock { right: 12px; bottom: 12px; padding: 5px; }
+  .dock-btn { padding: 5px 11px 5px 5px; font-size: 12.5px; gap: 6px; }
+  .dock-btn__badge { width: 25px; height: 25px; flex: 0 0 25px; }
   .toast { right: 12px; left: 12px; bottom: 76px; max-width: none; }
   .segmented, .extras, .checklist-grid, .hero__stats { grid-template-columns: 1fr; }
   .hero__meta-bar { grid-template-columns: 1fr; gap: 12px; padding: 14px 16px; }
