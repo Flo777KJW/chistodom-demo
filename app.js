@@ -34,6 +34,42 @@
     );
   }
 
+  // Active nav section tracking
+  const navLinks = Array.from(document.querySelectorAll(".nav a[href^='#']"));
+  const trackedSections = navLinks
+    .map((link) => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+  if (trackedSections.length) {
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = "#" + entry.target.id;
+          navLinks.forEach((l) => l.classList.toggle("is-active", l.getAttribute("href") === id));
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+    );
+    trackedSections.forEach((sec) => navObserver.observe(sec));
+  }
+
+  // Messenger buttons (Telegram / MAX)
+  document.querySelectorAll("[data-messenger]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      const type = btn.dataset.messenger;
+      const url = type === "max" ? cfg.maxLink : cfg.telegramLink;
+      const label = type === "max" ? "MAX" : "Telegram";
+      if (url && /^https?:\/\//i.test(url)) {
+        btn.href = url;
+        btn.target = "_blank";
+        btn.rel = "noopener noreferrer";
+        return;
+      }
+      e.preventDefault();
+      showToast(`Демо-режим: на вашем сайте эта кнопка сразу откроет чат с вами в ${label}.`);
+    });
+  });
+
   // Scroll Reveal with stagger
   const revealEls = document.querySelectorAll(".reveal");
   const revealObserver = new IntersectionObserver(
@@ -99,9 +135,12 @@
   const stickyPriceEl = document.getElementById("stickyPrice");
   const stickyMetaEl = document.getElementById("stickyMeta");
   const stickyBar = document.getElementById("calcStickyBar");
+  const floatingDock = document.getElementById("floatingDock");
   const calcSection = document.getElementById("calculator");
+  const calcSummaryCard = document.getElementById("calcSummaryCard");
   const summaryList = document.getElementById("summaryList");
   const typeBtns = document.querySelectorAll(".seg-btn");
+  const presetChips = document.querySelectorAll(".preset-chip");
   const extraInputs = document.querySelectorAll(".extra-chip input");
 
   const typeScopes = {
@@ -166,6 +205,9 @@
 
     if (areaInput && document.activeElement !== areaInput) areaInput.value = state.sqm;
     if (areaRange) areaRange.value = Math.min(180, Math.max(25, state.sqm));
+    presetChips.forEach((chip) => {
+      chip.classList.toggle("is-active", Number(chip.dataset.presetSqm) === state.sqm);
+    });
     if (typeScopeEl && typeScopes[state.type]) {
       typeScopeEl.innerHTML = `<strong>${typeScopes[state.type].title}</strong>${typeScopes[state.type].desc}`;
     }
@@ -223,12 +265,289 @@
   if (stickyBar && calcSection) {
     const calcObs = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => stickyBar.classList.toggle("is-visible", entry.isIntersecting));
+        entries.forEach((entry) => {
+          stickyBar.classList.toggle("is-visible", entry.isIntersecting);
+          if (floatingDock && window.innerWidth <= 980) {
+            floatingDock.classList.toggle("is-hidden", entry.isIntersecting);
+          }
+        });
       },
       { threshold: 0.15 }
     );
     calcObs.observe(calcSection);
   }
+
+  presetChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      state.sqm = Number(chip.dataset.presetSqm || 55);
+      updateCalculator();
+    });
+  });
+
+  function highlightSummary() {
+    if (!calcSummaryCard) return;
+    calcSummaryCard.classList.remove("is-highlighted");
+    void calcSummaryCard.offsetWidth;
+    calcSummaryCard.classList.add("is-highlighted");
+  }
+
+  function applyFromPriceTable(opts) {
+    if (opts.type) {
+      const targetBtn = Array.from(typeBtns).find((b) => b.dataset.type === opts.type);
+      if (targetBtn) {
+        typeBtns.forEach((b) => b.classList.remove("is-active"));
+        targetBtn.classList.add("is-active");
+        state.type = targetBtn.dataset.type;
+        state.typeLabel = targetBtn.dataset.label;
+      }
+    }
+    if (opts.sqm) {
+      state.sqm = Number(opts.sqm);
+    }
+    if (typeof opts.extraIndex === "number" && extraInputs[opts.extraIndex]) {
+      extraInputs[opts.extraIndex].checked = true;
+    }
+    updateCalculator();
+    if (calcSection) {
+      calcSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(highlightSummary, 420);
+    }
+    if (opts.toast) showToast(opts.toast);
+  }
+
+  // Modern Price Table
+  const priceData = {
+    apartments: {
+      columns: ["Формат помещения", "Поддерживающая", "Генеральная", "После ремонта", ""],
+      rows: [
+        {
+          title: "Студия / 1-комн. квартира",
+          desc: "До 40 м² · 1 клинер · 2.5–4 часа",
+          cols: [
+            { val: "от 3 900 ₽", sub: "110 ₽/м²" },
+            { val: "от 7 350 ₽", sub: "210 ₽/м²", accent: true },
+            { val: "от 10 150 ₽", sub: "290 ₽/м²" }
+          ],
+          action: "Рассчитать",
+          apply: { type: "regular", sqm: 35, toast: "Подставили студию 35 м² в калькулятор." }
+        },
+        {
+          title: "2-комнатная квартира",
+          badge: "Чаще всего берут",
+          featured: true,
+          desc: "45–65 м² · 1–2 клинера · 3–5 часов",
+          cols: [
+            { val: "от 6 050 ₽", sub: "110 ₽/м²" },
+            { val: "от 11 550 ₽", sub: "210 ₽/м²", accent: true },
+            { val: "от 15 950 ₽", sub: "290 ₽/м²" }
+          ],
+          action: "Рассчитать",
+          apply: { type: "general", sqm: 55, toast: "Подставили 2-комн. 55 м² (генеральная) в калькулятор." }
+        },
+        {
+          title: "3-комнатная квартира",
+          desc: "70–90 м² · 2 клинера · 4–6 часов",
+          cols: [
+            { val: "от 9 350 ₽", sub: "110 ₽/м²" },
+            { val: "от 17 850 ₽", sub: "210 ₽/м²", accent: true },
+            { val: "от 24 650 ₽", sub: "290 ₽/м²" }
+          ],
+          action: "Рассчитать",
+          apply: { type: "general", sqm: 85, toast: "Подставили 3-комн. 85 м² в калькулятор." }
+        },
+        {
+          title: "Коттедж / загородный дом",
+          desc: "От 100 м² · бригада 2–3 клинера · техника Karcher",
+          cols: [
+            { val: "от 13 200 ₽", sub: "110 ₽/м²" },
+            { val: "от 25 200 ₽", sub: "210 ₽/м²", accent: true },
+            { val: "от 34 800 ₽", sub: "290 ₽/м²" }
+          ],
+          action: "Рассчитать",
+          apply: { type: "general", sqm: 120, toast: "Подставили дом 120 м² в калькулятор." }
+        }
+      ]
+    },
+    renovation: {
+      threeCol: true,
+      columns: ["Объект после ремонта", "Что входит в работу", "Стоимость", ""],
+      rows: [
+        {
+          title: "Студия или 1-комн. (до 40 м²)",
+          desc: "Обеспыливание Karcher, удаление следов краски, затирки и скотча",
+          cols: [
+            { val: "от 10 150 ₽", sub: "290 ₽/м² · 4–5 часов", accent: true }
+          ],
+          action: "Выбрать",
+          apply: { type: "renovation", sqm: 35, toast: "Выбрали уборку после ремонта (35 м²)." }
+        },
+        {
+          title: "2-комнатная (50–65 м²)",
+          badge: "Популярно",
+          featured: true,
+          desc: "Бригада 2 клинера, мойка плитки, сантехники, дверей и розеток",
+          cols: [
+            { val: "от 15 950 ₽", sub: "290 ₽/м² · 5–7 часов", accent: true }
+          ],
+          action: "Выбрать",
+          apply: { type: "renovation", sqm: 55, toast: "Выбрали уборку после ремонта (55 м²)." }
+        },
+        {
+          title: "3-комнатная (70–95 м²)",
+          desc: "Полное удаление строительной пыли со стен, потолков и ниш",
+          cols: [
+            { val: "от 24 650 ₽", sub: "290 ₽/м² · 6–8 часов", accent: true }
+          ],
+          action: "Выбрать",
+          apply: { type: "renovation", sqm: 85, toast: "Выбрали уборку после ремонта (85 м²)." }
+        },
+        {
+          title: "Дом или коммерческое помещение",
+          desc: "Индивидуальный расчет от 100 м², выезд с парогенератором",
+          cols: [
+            { val: "от 34 800 ₽", sub: "290 ₽/м² · бригада от 3 чел.", accent: true }
+          ],
+          action: "Выбрать",
+          apply: { type: "renovation", sqm: 120, toast: "Выбрали уборку после ремонта (120 м²)." }
+        }
+      ]
+    },
+    extras: {
+      threeCol: true,
+      columns: ["Дополнительная услуга", "Объем и состав", "Цена", ""],
+      rows: [
+        {
+          title: "Мытье окон с двух сторон",
+          badge: "Хит сезона",
+          featured: true,
+          desc: "Стекла, рамы, откосы и подоконники без разводов (до 3 створок)",
+          cols: [{ val: "1 400 ₽", sub: "за комплект", accent: true }],
+          action: "Добавить",
+          apply: { extraIndex: 2, toast: "Добавили «Мытье окон» в калькулятор." }
+        },
+        {
+          title: "Мытье духовки внутри",
+          desc: "Удаление нагара, жира с решеток, противней и стекла",
+          cols: [{ val: "900 ₽", sub: "1 шт", accent: true }],
+          action: "Добавить",
+          apply: { extraIndex: 0, toast: "Добавили «Духовка внутри» в калькулятор." }
+        },
+        {
+          title: "Мытье холодильника внутри",
+          desc: "Полки, ящики, уплотнители и устранение запахов",
+          cols: [{ val: "800 ₽", sub: "1 шт", accent: true }],
+          action: "Добавить",
+          apply: { extraIndex: 1, toast: "Добавили «Холодильник внутри» в калькулятор." }
+        },
+        {
+          title: "Уборка балкона / лоджии",
+          desc: "Обеспыливание, мытье пола, перил и доступных поверхностей (до 6 м²)",
+          cols: [{ val: "1 200 ₽", sub: "1 балкон", accent: true }],
+          action: "Добавить",
+          apply: { extraIndex: 3, toast: "Добавили «Уборка балкона» в калькулятор." }
+        },
+        {
+          title: "Химчистка дивана (2–3 места)",
+          desc: "Экстракторная чистка обивки от пятен и запахов на дому",
+          cols: [{ val: "2 500 ₽", sub: "за диван", accent: true }],
+          action: "Добавить",
+          apply: { extraIndex: 4, toast: "Добавили «Химчистка дивана» в калькулятор." }
+        },
+        {
+          title: "Глажка белья",
+          desc: "Аккуратная глажка одежды и постельного белья",
+          cols: [{ val: "700 ₽", sub: "1 час", accent: true }],
+          action: "Добавить",
+          apply: { extraIndex: 5, toast: "Добавили «Глажка белья» в калькулятор." }
+        }
+      ]
+    }
+  };
+
+  const priceTableEl = document.getElementById("priceTable");
+  const priceTabs = document.querySelectorAll(".price-tab");
+
+  function renderPriceTable(tabKey) {
+    if (!priceTableEl || !priceData[tabKey]) return;
+    const data = priceData[tabKey];
+    const rowClass = data.threeCol ? "price-row price-row--3col" : "price-row";
+
+    const headHtml = data.threeCol
+      ? `<div class="${rowClass} price-row--head" role="row">
+          <div>${data.columns[0]}</div>
+          <div>${data.columns[1]}</div>
+          <div>${data.columns[2]}</div>
+          <div></div>
+        </div>`
+      : `<div class="${rowClass} price-row--head" role="row">
+          <div>${data.columns[0]}</div>
+          <div>${data.columns[1]}</div>
+          <div>${data.columns[2]}</div>
+          <div>${data.columns[3]}</div>
+          <div></div>
+        </div>`;
+
+    const rowsHtml = data.rows
+      .map((row, idx) => {
+        const badgeHtml = row.badge ? `<span class="price-badge">${row.badge}</span>` : "";
+        const featuredCls = row.featured ? " price-row--featured" : "";
+        const colsHtml = data.threeCol
+          ? `<div class="price-cell">
+               <span class="price-cell__mobile-label">${data.columns[1]}</span>
+               <span class="price-sub" style="font-size:13px;color:var(--ink-muted);">${row.desc}</span>
+             </div>
+             <div class="price-cell">
+               <span class="price-cell__mobile-label">${data.columns[2]}</span>
+               <span class="price-val${row.cols[0].accent ? " price-val--accent" : ""}">${row.cols[0].val}</span>
+               <span class="price-sub">${row.cols[0].sub}</span>
+             </div>`
+          : row.cols
+              .map(
+                (col, cIdx) => `
+              <div class="price-cell">
+                <span class="price-cell__mobile-label">${data.columns[cIdx + 1]}</span>
+                <span class="price-val${col.accent ? " price-val--accent" : ""}">${col.val}</span>
+                <span class="price-sub">${col.sub}</span>
+              </div>`
+              )
+              .join("");
+
+        return `<div class="${rowClass}${featuredCls}" role="row" style="animation-delay:${idx * 55}ms">
+          <div class="price-service">
+            <div class="price-service__top">
+              <strong>${row.title}</strong>
+              ${badgeHtml}
+            </div>
+            ${data.threeCol ? "" : `<p>${row.desc}</p>`}
+          </div>
+          ${colsHtml}
+          <button type="button" class="price-action" data-price-row="${idx}">${row.action}</button>
+        </div>`;
+      })
+      .join("");
+
+    priceTableEl.innerHTML = headHtml + rowsHtml;
+
+    priceTableEl.querySelectorAll("[data-price-row]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const row = data.rows[Number(btn.dataset.priceRow)];
+        if (row && row.apply) applyFromPriceTable(row.apply);
+      });
+    });
+  }
+
+  priceTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      priceTabs.forEach((t) => {
+        t.classList.remove("is-active");
+        t.setAttribute("aria-selected", "false");
+      });
+      tab.classList.add("is-active");
+      tab.setAttribute("aria-selected", "true");
+      renderPriceTable(tab.dataset.priceTab);
+    });
+  });
+  renderPriceTable("apartments");
   extraInputs.forEach((inp) => inp.addEventListener("change", updateCalculator));
   updateCalculator();
 
@@ -266,7 +585,7 @@
     ]
   };
 
-  const tabBtns = document.querySelectorAll(".tab");
+  const tabBtns = document.querySelectorAll("#checklist .tab");
   const checklistContainer = document.getElementById("checklistGrid");
 
   function renderChecklist(key) {
@@ -308,6 +627,36 @@
     toast.classList.add("is-visible");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 5000);
+  }
+
+  // Photo / video picker in order form
+  const photoInput = document.getElementById("orderPhotos");
+  const fileDrop = document.getElementById("fileDrop");
+  const fileDropTitle = document.getElementById("fileDropTitle");
+  const fileDropHint = document.getElementById("fileDropHint");
+
+  function resetPhotoPicker() {
+    if (fileDrop) fileDrop.classList.remove("has-files");
+    if (fileDropTitle) fileDropTitle.textContent = "Прикрепить фото или видео (необязательно)";
+    if (fileDropHint) fileDropHint.textContent = "Для точной оценки сложных загрязнений · до 3 файлов";
+  }
+
+  if (photoInput) {
+    photoInput.addEventListener("change", () => {
+      const files = Array.from(photoInput.files || []).slice(0, 3);
+      if (!files.length) {
+        resetPhotoPicker();
+        return;
+      }
+      if (fileDrop) fileDrop.classList.add("has-files");
+      if (fileDropTitle) {
+        fileDropTitle.textContent =
+          files.length === 1 ? `Выбран файл: ${files[0].name}` : `Выбрано файлов: ${files.length}`;
+      }
+      if (fileDropHint) {
+        fileDropHint.textContent = files.map((f) => f.name).join(", ");
+      }
+    });
   }
 
   // Order form (Telegram Bot API ready + demo fallback)
@@ -377,9 +726,10 @@
           if (!res.ok) throw new Error("Telegram API error");
           showToast("Заявка отправлена! Перезвоним в течение 10 минут.");
         } else {
-          showToast("Демо-режим: так срабатывает форма заявки. На вашем сайте заявки будут приходить в Telegram или на почту.");
+          showToast("Демо-режим: так срабатывает форма заявки. На вашем сайте заявки будут приходить в Telegram, MAX или на почту.");
         }
         form.reset();
+        resetPhotoPicker();
         updateCalculator();
       } catch (err) {
         showToast("Не удалось отправить. Позвоните нам по телефону в шапке.");

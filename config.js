@@ -4,7 +4,8 @@ window.SITE_CONFIG = {
   city: "Москва и МО",
   phoneDisplay: "+7 (495) 000-12-34",
   phoneHref: "tel:+74950001234",
-  telegramLink: "https://t.me/your_username",
+  telegramLink: "",
+  maxLink: "",
   // Чтобы заявки реально уходили в Telegram:
   // 1) Создай бота в @BotFather и вставь токен сюда
   // 2) Вставь свой chat_id (можно узнать через @userinfobot)
